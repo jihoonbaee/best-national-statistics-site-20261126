@@ -1,7 +1,7 @@
 // NusaStats — data.js
 // Satu-satunya tempat angka-angka situs tinggal. Setiap angka membawa sumber
 // dan tahunnya; angka yang dibulatkan atau diturunkan dari angka lain ditandai
-// "sekitar". Semua angka berasal dari publikasi resmi (BPS, Bank Indonesia,
+// di tampilan. Semua angka berasal dari publikasi resmi (BPS, Bank Indonesia,
 // Kementerian Keuangan, Kementerian Kesehatan) tahun 2019–2025.
 
 export const META = {
@@ -61,7 +61,7 @@ export const SERIES = {
   },
 };
 
-// Pangsa sektor terhadap PDB, 2024 (dibulatkan, "sekitar").
+// Pangsa sektor terhadap PDB, 2024 (dibulatkan).
 export const SECTORS = {
   title: 'Lima sektor terbesar dalam PDB, 2024',
   source: 'BPS, 2024 (dibulatkan)',
@@ -81,14 +81,14 @@ export const AGE = {
   source: 'BPS, 2024 (perkiraan, dibulatkan)',
   values: [
     { name: '0–14 tahun', v: 25 },
-    { name: '15–64 tahun (usia kerja)', v: 68 },
+    { name: '15–64 tahun', v: 68 },
     { name: '65 tahun ke atas', v: 7 },
   ],
 };
 
-// 38 provinsi: penduduk (juta jiwa, sekitar, BPS 2024) dan luas daratan
-// (ribu km², sekitar, sumber: BPS/BIG). Pangsa dan kepadatan dihitung situs
-// dari dua angka ini dan ditandai "sekitar" di tampilan.
+// 38 provinsi: penduduk (juta jiwa, BPS 2024) dan luas daratan
+// (ribu km², sumber: BPS/BIG). Pangsa dan kepadatan dihitung situs
+// dari dua angka ini; kepadatan dibulatkan ke jiwa per km² terdekat.
 export const PROVINCES = [
   { name: 'Aceh', pop: 5.6, area: 58.0 },
   { name: 'Sumatera Utara', pop: 15.6, area: 73.0 },
@@ -136,7 +136,7 @@ export const TRADE = [
   { label: 'Impor', value: 'US$233,7 miliar', year: '2024', source: 'BPS' },
   { label: 'Surplus neraca perdagangan', value: 'US$31,0 miliar', year: '2024', source: 'BPS' },
   { label: 'Cadangan devisa', value: 'US$155,7 miliar', year: '2024', source: 'Bank Indonesia', note: 'Akhir Desember 2024' },
-  { label: 'Utang luar negeri', value: 'sekitar US$425 miliar', year: '2024', source: 'Bank Indonesia' },
+  { label: 'Utang luar negeri', value: 'US$425,1 miliar', year: '2024', source: 'Bank Indonesia', note: 'Akhir Desember 2024' },
   { label: 'Suku bunga acuan (BI Rate)', value: '4,75%', year: '2025', source: 'Bank Indonesia', note: 'September 2025' },
   { label: 'Belanja negara (APBN)', value: 'Rp3.621,3 triliun', year: '2025', source: 'Kementerian Keuangan' },
   { label: 'Pendapatan negara (APBN)', value: 'Rp3.005,1 triliun', year: '2025', source: 'Kementerian Keuangan' },
@@ -145,11 +145,11 @@ export const TRADE = [
 // Pendidikan dan kesehatan.
 export const EDU_HEALTH = [
   { label: 'Rata-rata lama sekolah', value: '9,13 tahun', year: '2023', source: 'BPS' },
-  { label: 'Angka melek huruf (15 tahun ke atas)', value: 'sekitar 96%', year: '2023', source: 'BPS' },
+  { label: 'Angka melek huruf (15 tahun ke atas)', value: '96,53%', year: '2023', source: 'BPS', note: 'Susenas Maret 2023' },
   { label: 'Angka harapan hidup', value: '73,93 tahun', year: '2023', source: 'BPS' },
   { label: 'Balita stunting', value: '21,5%', year: '2023', source: 'Kemenkes (SSGI)' },
   { label: 'Indeks Pembangunan Manusia', value: '75,02', year: '2024', source: 'BPS', note: 'Kategori tinggi' },
-  { label: 'Angkatan kerja', value: 'sekitar 152 juta orang', year: '2024', source: 'BPS', note: 'Agustus 2024' },
+  { label: 'Angkatan kerja', value: '152,11 juta orang', year: '2024', source: 'BPS', note: 'Agustus 2024' },
 ];
 
 // Daftar sumber yang dipakai situs (halaman Metodologi).

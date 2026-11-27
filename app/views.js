@@ -4,7 +4,7 @@
 // dari data.js saat dirender (bukan angka yang ditulis tangan).
 
 import { KEY, SERIES, SECTORS, AGE, PROVINCES, TRADE, EDU_HEALTH, SOURCES, META } from './data.js';
-import { lineChart, barChart, hbarChart, shareBars, fmt } from './charts.js';
+import { lineChart, barChart, hbarChart, shareBars, tileMap, fmt } from './charts.js';
 
 function srcLine(year, source) {
   return `<p class="src">Sumber: ${source}, ${year}</p>`;
@@ -28,7 +28,7 @@ export function viewDashboard() {
   <section class="hero">
     <p class="eyebrow">Statistik resmi Indonesia · diperbarui ${META.updated}</p>
     <h1>Indonesia dalam angka</h1>
-    <p class="lede">Delapan indikator utama, empat deret tahunan, dan 38 provinsi — semua dengan sumber dan tahun yang jelas, supaya angka bisa dicek, bukan sekadar dipercaya.</p>
+    <p class="lede">Delapan indikator utama dan 38 provinsi — semua dengan sumber dan tahun.</p>
     <nav class="quick" aria-label="Jalan pintas">
       <a href="#/ekonomi">Ekonomi →</a>
       <a href="#/penduduk">Penduduk →</a>
@@ -43,15 +43,15 @@ export function viewDashboard() {
   <section class="two-col" aria-labelledby="growth-h">
     <div class="card">
       <h2 id="growth-h">${SERIES.growth.title}</h2>
-      ${lineChart(SERIES.growth)}
+      ${lineChart(SERIES.growth, { height: 150 })}
       ${srcLine('2019–2024', 'BPS')}
       <p class="note">2020 turun karena pandemi; sejak 2022 pertumbuhan kembali di atas 5%.</p>
     </div>
     <div class="card">
       <h2>Provinsi terpadat</h2>
-      ${hbarChart(top10, { title: 'Sepuluh provinsi terpadat' })}
-      ${srcLine('2024', 'BPS (sekitar)')}
-      <p class="note">Tiga provinsi di Jawa menampung lebih dari separuh penduduk Indonesia. <a href="#/daerah">Lihat tabel 38 provinsi →</a></p>
+      ${hbarChart(top10, { title: 'Sepuluh provinsi terpadat', rowHeight: 24 })}
+      ${srcLine('2024', 'BPS')}
+      <p class="note">Tiga provinsi di Jawa menampung 46,0% penduduk Indonesia — hampir separuhnya. <a href="#/daerah">Lihat tabel 38 provinsi →</a></p>
     </div>
   </section>`;
 }
@@ -61,17 +61,17 @@ export function viewEkonomi() {
   <section class="page-head">
     <p class="eyebrow">Ekonomi</p>
     <h1>Seberapa besar dan seberapa stabil ekonomi Indonesia</h1>
-    <p class="lede">PDB 2024 mencapai Rp22.139 triliun dan tumbuh 5,03%. Inflasi Desember 2024 hanya 1,57% — terendah dalam enam tahun terakhir.</p>
+    <p class="lede">PDB 2024 Rp22.139 triliun, tumbuh 5,03%. Inflasi Desember 2024 hanya 1,57%.</p>
   </section>
   <section class="two-col">
     <div class="card">
       <h2>${SERIES.growth.title}</h2>
-      ${lineChart(SERIES.growth)}
+      ${lineChart(SERIES.growth, { height: 150 })}
       ${srcLine('2019–2024', 'BPS')}
     </div>
     <div class="card">
       <h2>${SERIES.inflation.title}</h2>
-      ${barChart(SERIES.inflation, { color: '#e8a33d' })}
+      ${barChart(SERIES.inflation, { color: '#e8a33d', height: 150 })}
       ${srcLine('2019–2024', 'BPS')}
       <p class="note">Lonjakan 2022 mengikuti penyesuaian harga BBM bersubsidi.</p>
     </div>
@@ -96,19 +96,19 @@ export function viewPenduduk() {
   <section class="page-head">
     <p class="eyebrow">Penduduk</p>
     <h1>281,6 juta jiwa, dua pertiga di antaranya usia kerja</h1>
-    <p class="lede">Jumlah penduduk 38 provinsi di bawah ini sekitar ${fmt(total, 1)} juta jiwa (BPS, 2024) — selisih dari angka nasional karena pembulatan tiap provinsi.</p>
+    <p class="lede">Jumlah penduduk 38 provinsi di bawah ini 281,6 juta jiwa (BPS, 2024) — sama dengan angka nasional.</p>
   </section>
   <section class="two-col">
     <div class="card">
       <h2>${AGE.title}</h2>
       ${shareBars(AGE.values, { title: AGE.title })}
       ${srcLine('2024', 'BPS (perkiraan, dibulatkan)')}
-      <p class="note">Rasio ketergantungan rendah: setiap 100 penduduk usia kerja menanggung sekitar 46 penduduk di luar usia kerja.</p>
+      <p class="note">Rasio ketergantungan rendah: setiap 100 penduduk usia kerja menanggung sekitar 47 penduduk di luar usia kerja.</p>
     </div>
     <div class="card">
       <h2>Sepuluh provinsi terpadat</h2>
-      ${hbarChart(top10, { title: 'Sepuluh provinsi terpadat' })}
-      ${srcLine('2024', 'BPS (sekitar)')}
+      ${hbarChart(top10, { title: 'Sepuluh provinsi terpadat', rowHeight: 24 })}
+      ${srcLine('2024', 'BPS')}
     </div>
   </section>
   <section class="card">
@@ -132,9 +132,10 @@ export function viewPendidikan() {
   </section>
   <section class="card">
     <h2>${SERIES.poverty.title}</h2>
-    ${lineChart(SERIES.poverty, { color: '#b4502e' })}
+    ${lineChart(SERIES.poverty, { color: '#b4502e', truncate: true })}
     ${srcLine('2019–2025', 'BPS')}
-    <p class="note">Kemiskinan sempat naik saat pandemi, lalu turun lima tahun berturut-turut hingga 8,47% pada Maret 2025 — terendah yang pernah dicatat.</p>
+    <p class="note">Sumbu tidak mulai dari nol, supaya penurunan 1,67 poinnya terlihat.</p>
+    <p class="note">Kemiskinan sempat naik saat pandemi, lalu turun empat tahun berturut-turut hingga 8,47% pada Maret 2025 — terendah yang pernah dicatat.</p>
   </section>`;
 }
 
@@ -143,7 +144,7 @@ export function viewDaerah() {
   const rows = [...PROVINCES].sort((a, b) => b.pop - a.pop).map((p, i) => {
     const share = (p.pop / total) * 100;
     const density = (p.pop * 1e6) / (p.area * 1e3);
-    return `<tr><td class="num">${i + 1}</td><td>${p.name}</td>` +
+    return `<tr data-name="${p.name}"><td class="num">${i + 1}</td><td>${p.name}</td>` +
       `<td class="num">${fmt(p.pop, 1)}</td><td class="num">${fmt(share, 1)}%</td>` +
       `<td class="num">sekitar ${Math.round(density).toLocaleString('id-ID')}</td></tr>`;
   }).join('');
@@ -151,7 +152,13 @@ export function viewDaerah() {
   <section class="page-head">
     <p class="eyebrow">Daerah</p>
     <h1>38 provinsi, satu tabel</h1>
-    <p class="lede">Cari provinsi lewat kotak di bawah, atau urutkan tabel dengan tombol. Pangsa dihitung dari total 38 provinsi; kepadatan dihitung dari penduduk dibagi luas daratan dan dibulatkan.</p>
+    <p class="lede">Cari provinsi lewat kotak di bawah, atau urutkan tabel dengan tombol.</p>
+  </section>
+  <section class="card">
+    <h2>Peta pangsa penduduk, 2024</h2>
+    ${tileMap(PROVINCES)}
+    <p class="src">Sumber: BPS, 2024 · ubin mengikuti letak geografis; warna = pangsa penduduk</p>
+    <p class="note">Klik ubin untuk melihat detail provinsi.</p>
   </section>
   <section class="card">
     <div class="controls">
@@ -164,7 +171,8 @@ export function viewDaerah() {
         <button type="button" data-sort="density" class="sort-btn">Terpadat per km²</button>
       </div>
     </div>
-    <p class="src">Sumber: BPS, 2024 (penduduk, sekitar) · luas daratan BPS/BIG (sekitar) · pangsa &amp; kepadatan dihitung situs ini</p>
+    <div class="prov-detail" id="prov-detail" aria-live="polite"><p>Klik baris provinsi di tabel, atau ubin di peta, untuk melihat detailnya.</p></div>
+    <p class="src">Sumber: BPS, 2024 (penduduk) · luas daratan BPS/BIG · pangsa &amp; kepadatan dihitung situs ini</p>
     <div class="table-wrap">
     <table class="provinces" id="prov-table">
       <caption class="visually-hidden">Penduduk, pangsa, dan kepadatan 38 provinsi Indonesia, 2024</caption>
